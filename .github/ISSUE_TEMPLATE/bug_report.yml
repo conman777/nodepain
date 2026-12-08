@@ -1,0 +1,43 @@
+name: Bug report
+description: Report a crash, frozen stream, input problem, or installer issue
+labels: ["bug"]
+body:
+  - type: dropdown
+    id: host_os
+    attributes:
+      label: Host OS (computer being controlled)
+      options:
+        - macOS (Apple Silicon)
+        - Windows (64-bit)
+        - Linux (X11)
+        - Linux (Wayland)
+    validations:
+      required: true
+  - type: input
+    id: version
+    attributes:
+      label: Nodepain version
+      placeholder: "e.g. 0.1.783"
+    validations:
+      required: true
+  - type: input
+    id: viewer
+    attributes:
+      label: Viewer browser & device
+      placeholder: "e.g. Chrome on macOS, Safari on iPhone 15"
+    validations:
+      required: true
+  - type: textarea
+    id: description
+    attributes:
+      label: What happened?
+      description: Describe the issue and what you expected to happen.
+    validations:
+      required: true
+  - type: textarea
+    id: steps
+    attributes:
+      label: Steps to reproduce
+      placeholder: |
+        1. Open /v/<device> in Chrome
+        2. ...

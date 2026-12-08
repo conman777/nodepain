@@ -1,0 +1,21 @@
+name: Feature request
+description: Suggest an improvement or new capability
+labels: ["enhancement"]
+body:
+  - type: textarea
+    id: problem
+    attributes:
+      label: What would you like Nodepain to do?
+      description: Tell us the workflow or problem you want solved.
+    validations:
+      required: true
+  - type: dropdown
+    id: platform
+    attributes:
+      label: Relevant platform
+      options:
+        - All platforms
+        - macOS
+        - Windows
+        - Linux
+        - Mobile browser (iOS / Android)
