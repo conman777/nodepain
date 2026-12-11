@@ -1,138 +1,101 @@
 <div align="center">
 
-<img src="assets/icon.svg" width="84" height="84" alt="Nodepain icon" />
-
 # Nodepain
 
-**Your computers, from any browser — and for your AI agents.**
+**Control a remote computer from your browser over Tailscale.**
 
-Fast, private remote desktop for macOS, Windows, and Linux — streamed directly over your [Tailscale](https://tailscale.com) network with no cloud relay, no viewer app to install, and opt-in cross-device AI agent support (CLI & MCP).
+[Download the alpha](https://github.com/conman777/nodepain/releases/latest) · [Watch the 32-second demo](https://cdn.jsdelivr.net/gh/conman777/nodepain@0cd78d8/assets/nodepain-demo.mp4) · [Get started](#install) · [Screenshots](#screenshots)
 
-[![Latest Release](https://img.shields.io/github/v/release/conman777/nodepain?label=Latest%20Alpha&color=2563eb)](https://github.com/conman777/nodepain/releases/latest)
-[![Downloads](https://img.shields.io/github/downloads/conman777/nodepain/total?label=Downloads&color=0f172a)](https://github.com/conman777/nodepain/releases)
-![macOS](https://img.shields.io/badge/macOS-Apple%20Silicon-111827?logo=apple)
-![Windows](https://img.shields.io/badge/Windows-64--bit-111827?logo=windows)
-![Linux](https://img.shields.io/badge/Linux-x64%20AppImage-111827?logo=linux)
-
-<p>
-  <a href="https://github.com/conman777/nodepain/releases/latest"><strong>Download Latest Alpha →</strong></a>
-  &nbsp;·&nbsp;
-  <a href="#screenshots">Screenshots</a>
-  &nbsp;·&nbsp;
-  <a href="#how-it-works">How it works</a>
-  &nbsp;·&nbsp;
-  <a href="#ai-agent-support-cli-mcp--openapi">AI Agents</a>
-  &nbsp;·&nbsp;
-  <a href="#why-openscreen">Compare</a>
-  &nbsp;·&nbsp;
-  <a href="#security--privacy">Security</a>
-  &nbsp;·&nbsp;
-  <a href="https://github.com/conman777/nodepain/issues/new/choose">Report a bug</a>
-</p>
-
-<img src="assets/hero-preview.png" width="900" alt="Nodepain Computers Directory showing Mac, Windows, and Linux hosts" />
+[![Nodepain remote desktop. A Mac browser controls a Windows PC over Tailscale. Play the demo.](assets/remote-desktop.png)](https://cdn.jsdelivr.net/gh/conman777/nodepain@0cd78d8/assets/nodepain-demo.mp4)
 
 </div>
 
----
+Dad calls. His printer has disappeared again. You open a link on your Mac, he clicks **Allow control** on his PC, and you’re looking at the same screen. You pick the right printer together and hear the page come through over the phone.
+
+When you visit on Sunday, you can sit down for coffee.
+
+Both devices need to be able to reach each other over [Tailscale](https://tailscale.com). Install Nodepain only on the computer you want to control.
 
 ## Download
 
-Get the latest installer for your OS on the **[Latest Release page](https://github.com/conman777/nodepain/releases/latest)**:
+| Computer to control | Installer | What to expect |
+| --- | --- | --- |
+| Mac | [Apple silicon · DMG](https://github.com/conman777/nodepain/releases/download/v0.1.820/Nodepain-0.1.820-arm64.dmg) | M1 or newer. Intel Macs are unsupported. |
+| Windows | [64-bit · EXE](https://github.com/conman777/nodepain/releases/download/v0.1.820/Nodepain-Setup-0.1.820.exe) | Windows x64. Use the setup installer for automatic updates. |
+| Linux | [64-bit · AppImage](https://github.com/conman777/nodepain/releases/download/v0.1.820/Nodepain-0.1.820.AppImage) | Experimental. Use a graphical X11 session for the best chance of full control. |
 
-| Platform | Architecture | File to download |
-| :--- | :--- | :--- |
-| **macOS** | Apple Silicon (M1 or newer) | `Nodepain-<version>-arm64.dmg` |
-| **Windows** | 64-bit (`x64`) | `Nodepain-Setup-<version>.exe` |
-| **Linux** | 64-bit (`x64`) | `Nodepain-<version>.AppImage` |
+[Latest release and update notes](https://github.com/conman777/nodepain/releases/latest) · [Download the animated demo](https://raw.githubusercontent.com/conman777/nodepain/main/assets/nodepain-demo.mp4)
 
-> **First-run signing note (alpha):** Installers are not Apple-notarized or Windows-code-signed yet.
-> - **macOS:** Drag Nodepain to **Applications**. On first launch, open **System Settings → Privacy & Security**, scroll down, and click **Open Anyway**. Then follow the setup window to allow **Screen Recording** and **Accessibility**. *(Intel Macs are not supported yet.)*
-> - **Windows:** If SmartScreen shows *"Windows protected your PC"*, click **More info → Run anyway**.
-> - **Linux:** Make the AppImage executable (`chmod +x Nodepain-*.AppImage`, or *Properties → Allow executing*) and run it.
+**This is an alpha.** The Mac build is locally signed and has no Apple notarization. The Windows installer has no publisher signature. You may see operating system warnings. Download only from this repository’s official releases. Start with a computer you can access in person during setup.
 
----
+## Install
 
-## How It Works
+1. Install [Tailscale](https://tailscale.com/download) on both devices. Sign in and confirm that the viewer can reach the host on your private network.
+2. Install Nodepain on the computer you want to control. Open it and follow the permission checks. Leave **Password or approval** selected for your first session.
+3. Open the private link from Nodepain in Chrome on the other device. Choose the computer. Have someone at the host check the device name and click **Allow control**. A trusted viewer can see the whole screen and operate the mouse and keyboard.
+4. When you’re done, disconnect. For your own unattended computer, set a password on the host before you leave.
 
-1. **Install Nodepain** on any Mac, Windows PC, or Linux desktop you want to reach remotely.
-2. **Sign in to Tailscale** — the built-in setup guide walks you through it so all traffic stays private between your own devices.
-3. **Open your computer's link in any browser** (laptop, tablet, or phone) and approve the connection or enter your password.
+<details>
+<summary>First launch on Mac, Windows and Linux</summary>
 
----
+- **Mac** — Drag Nodepain into Applications. If macOS blocks the first launch, review the warning under System Settings → Privacy & Security. Grant Screen Recording and Accessibility to Nodepain. Reopen the app if prompted.
+- **Windows** — Review any SmartScreen and firewall prompts. Optional sign-in screen control and microphone support can require additional administrator approval. You can start with ordinary desktop control.
+- **Linux** — Make the AppImage executable in its file properties. If Ubuntu 24.04 reports a missing FUSE library, the package is `libfuse2t64`. Wayland can require screen selection and restrict remote input. Some sessions may be view-only.
+- **Viewer** — Desktop Chrome is the primary target. Phone and tablet controls are available in the browser and still undergoing device testing.
 
-## AI Agent Support (CLI, MCP & OpenAPI)
-
-Nodepain lets local AI coding agents — **Claude Code, Codex, Gemini CLI, Cursor, Aider, VS Code Copilot, or your own scripts** — work across all of your Tailscale computers seamlessly.
-
-<p align="center">
-  <img src="assets/shot-ai-agents.png" width="880" alt="Nodepain cross-device AI agent control via CLI and MCP" />
-</p>
-
-```bash
-nodepain list                        # see your computers and where agents are allowed
-nodepain run build-pc 'npm test'     # run commands on macOS, Windows, or Linux
-nodepain screenshot build-pc shot.jpg # capture a live screenshot from a desktop host
-nodepain off build-pc                # revoke agent access remotely
-```
-
-- **Three ways to connect:** Built-in `nodepain` CLI (no Node install needed), an **MCP server** (`list_computers`, `run_command`, `screenshot`), or local **OpenAPI 3.1** HTTP routes (`GET /agent/openapi.json`).
-- **Off by default, opt-in per computer:** Enable **Allow AI agents** only on machines you choose (such as build machines, test VMs, servers, or a Raspberry Pi) and leave it off on your personal daily driver.
-- **Private & owner-only:** Only agents running on your own Tailscale devices can connect — cloud chat apps and guest viewers cannot access or toggle it.
-- **Human-first & transparent:** If you're actively controlling a computer in a viewer session, the agent waits and immediately yields when you move, click, or type. Desktop hosts show a live notification (*"An AI agent is using this computer"*) and log every command.
-
----
+</details>
 
 ## Screenshots
 
-| Access & Approval Controls | Mobile Browser (iOS Safari / Android Chrome) |
-| :---: | :---: |
-| <img src="assets/shot-settings.png" alt="Nodepain host access, password, and Tailscale settings" /> | <img src="assets/shot-mobile.png" width="240" alt="Nodepain mobile browser Directory" /> |
-| *Per-computer Tailscale access, approval mode, and unattended password settings.* | *Responsive browser UI on phones and tablets — no App Store download required.* |
+### Help someone at their desktop
 
----
+The browser toolbar stays above the remote desktop. Open an app, type into it or switch to view-only when the person at the computer takes over.
 
-## Why Nodepain?
+![Windows Start menu open with the pointer over Settings in a Nodepain browser session](assets/remote-control.png)
 
-| | **Nodepain** | TeamViewer / AnyDesk | Parsec | Chrome Remote Desktop |
-| :--- | :---: | :---: | :---: | :---: |
-| **No viewer app required (any browser)** | ✅ | ❌ | Limited | ✅ |
-| **No third-party cloud relay (your Tailscale)** | ✅ | ❌ | ❌ | ❌ |
-| **Built-in cross-device AI agents (CLI & MCP)** | ✅ | ❌ | ❌ | ❌ |
-| **Native hardware H.264/SRTP (Mac & Win)** | ✅ | Proprietary | ✅ | VP8/VP9 |
-| **Zero idle capture / CPU when unused** | ✅ | ❌ | ❌ | ❌ |
-| **Built-in Files, Clipboard, Audio & Terminal** | ✅ | Partial | Partial | Partial |
-| **No commercial-use nags / session limits** | ✅ | ❌ | Tiered | ✅ |
+### Pick up work you left behind
 
----
+Open Files to transfer a document, copy text between computers or use the terminal alongside the desktop. These screenshots show a real session from a Mac to a Windows 11 test machine running Nodepain 0.1.820.
 
-## Key Features
+![Nodepain Files panel showing a completed upload to the remote PC](assets/remote-files.png)
 
-- **Native H.264/SRTP streaming** — Hardware-accelerated capture and encoding on macOS and Windows for crisp text and low-latency mouse & keyboard input.
-- **Zero idle overhead** — When nobody is connected, screen capture, encoding, audio, and clipboard polling stay completely off.
-- **Files, clipboard, sound & terminal** — Copy/paste text and files between your browser and host, stream host audio, or open a remote terminal in one click.
-- **Desktop & mobile browsers** — Works in modern desktop browsers as well as iOS Safari and Android Chrome (touch input, pinch-to-zoom, and virtual keyboard).
-- **Silent background updates** — Installed hosts check for updates automatically and never restart while someone is connected.
+### Reach more than one computer
 
----
+Switch between computers in tabs or open **Multi View** to see them side by side. Each computer checks access separately. On supported Mac and Windows sessions, **Privacy mode** blanks the physical display while you keep working.
 
-## Security & Privacy
+![Nodepain directory showing available computers](assets/hero-preview.png)
 
-- **Private by default:** All computer-to-computer traffic runs directly over your own Tailscale network. There is no Nodepain cloud server relaying your screen, files, or keystrokes.
-- **Explicit access control:** Every viewer connection requires host approval, an unattended password you set, or a remembered device credential. AI agent access is off by default on every machine.
-- **No background spying:** Screen capture and clipboard sync only run while an approved session is active.
-- **Zero telemetry:** Nodepain does not send analytics or usage tracking.
+<details>
+<summary>Phone controls and device settings</summary>
 
----
+| Connect from your phone | Manage access on each computer |
+| --- | --- |
+| <img src="assets/shot-mobile.png" width="230" alt="Nodepain computer list in a phone browser"> | <img src="assets/shot-settings.png" width="660" alt="Password, approval and account options on the host"> |
 
-## Platform Notes
+</details>
 
-- **macOS:** Requires Apple Silicon (M1 or newer). Uses native ScreenCaptureKit + VideoToolbox H.264/SRTP streaming.
-- **Windows:** Uses native Windows capture + H.264/SRTP streaming with optional sign-in screen control.
-- **Linux:** Uses desktop capture over WebRTC. For full remote mouse and keyboard control, use an **X11** session (Wayland sessions may restrict remote input and fall back to view-only).
+## Access and privacy
 
----
+- Keep private links and passwords to yourself. Approve a request only when you recognise the device and expect the connection.
+- Review recent connections, forget a remembered browser or restrict access to specific Tailscale accounts in **Who can connect**.
+- Nodepain uses your Tailscale network. There is no separate Nodepain account or Nodepain cloud relay for your desktop.
+- Installed hosts check for updates and normally wait for a viewing session to finish before restarting.
 
-## Feedback & Bugs
+## Optional AI agents
 
-Found a bug or have a feature idea? Use **Report a bug** inside the viewer or **[open an issue](https://github.com/conman777/nodepain/issues/new/choose)**.
+**Off by default.** If you use a local coding agent such as Codex or Claude Code, you can give it access to a specific test machine. An enabled agent can run commands as the signed-in user, see the desktop and control input. Enable it only where you trust it with that access.
+
+<details>
+<summary>How agent access works</summary>
+
+On a computer you own, open **Who can connect** and select **Allow AI agents**. Only your own Tailscale devices can use this access. Local tools can connect through the CLI, MCP or OpenAPI. Review activity in **Agents** and turn the setting off on each computer when finished.
+
+![Nodepain AI agent permission on a single computer](assets/shot-ai-agents.png)
+
+</details>
+
+## Feedback
+
+[Report a bug or suggest a feature](https://github.com/conman777/nodepain/issues/new/choose). Include your Nodepain version, both operating systems, the viewer browser and what you expected to happen. Remove private links, account details, passwords and terminal output before posting.
+
+This repository distributes installers and documentation for the public alpha. The application source is private.

@@ -17,7 +17,7 @@ body:
     id: version
     attributes:
       label: Nodepain version
-      placeholder: "e.g. 0.1.783"
+      placeholder: "e.g. 0.1.820"
     validations:
       required: true
   - type: input
@@ -31,7 +31,7 @@ body:
     id: description
     attributes:
       label: What happened?
-      description: Describe the issue and what you expected to happen.
+      description: Describe the issue and expected result. Omit private links, account details and passwords.
     validations:
       required: true
   - type: textarea
